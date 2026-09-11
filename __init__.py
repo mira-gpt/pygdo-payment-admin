@@ -1,0 +1,1 @@
+from gdo.payment_admin.module_payment_admin import module_payment_admin

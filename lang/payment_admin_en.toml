@@ -1,0 +1,3 @@
+module_payment_admin = "Administrative payment"
+cfg_paymentadmin_allow_staff = "Allow staff to purchase without payment"
+err_paymentadmin_permission = "Only administrators and optionally staff may use this payment processor."

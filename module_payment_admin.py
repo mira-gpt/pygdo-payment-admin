@@ -31,6 +31,8 @@ class module_payment_admin(PaymentModule):
         try:
             order = GDO_Order.for_user(order.gdo_val('order_token'), user)
             await order.complete('admin-' + order.gdo_val('order_token'), processor=self.get_name)
+            if order.gdo_val('order_status') == 'needs_review':
+                return GDT_Error().text('err_payment_needs_review')
         except ValueError:
             return GDT_Error().text('err_payment_order')
         settings = GDO_UserSetting.load_for_user(user)
